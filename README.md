@@ -1,6 +1,13 @@
 # Chatbot Tanya Jawab Python (Fine-Tuning GPT-2)
 
-Projek UAS Pembelajaran Mendalam, Informatika UAJY, Gasal 2026/2027.
+Projek UAS Pembelajaran Mendalam, Informatika, Universitas Atma Jaya Yogyakarta, Gasal 2026/2027.
+Kelas A, Kelompok **PYchatbot**.
+
+## Link
+- Aplikasi (Streamlit Cloud): https://pychatbot-a.streamlit.app/
+- GitHub: https://github.com/ivanderwilsonwijaya/Projek-UAS-PM_A_PYchatbot
+- Model (Hugging Face): https://huggingface.co/dfdsfeeedff/chatbot
+- Dataset: https://github.com/ivanderwilsonwijaya/Projek-UAS-PM_A_PYchatbot/blob/main/original_dataset.csv
 
 ## Anggota
 | Nama | NPM | Tugas |
@@ -11,32 +18,74 @@ Projek UAS Pembelajaran Mendalam, Informatika UAJY, Gasal 2026/2027.
 | Rapha Shalom Parapat | 240712999 | Aplikasi Streamlit dan deployment |
 
 ## Deskripsi
-Chatbot berbahasa Indonesia untuk menjawab pertanyaan seputar Python.
-Model GPT-2 small (124M) di-finetune dengan data tanya jawab, lalu
-dipakai di aplikasi Streamlit.
+Chatbot berbahasa Indonesia untuk menjawab pertanyaan seputar Python. Model GPT-2 small
+(124 juta parameter) di-finetune dengan data tanya jawab, lalu dipakai di aplikasi chat Streamlit.
 
-## Dataset
-`original_dataset.csv`, 5.648 baris percakapan. Diubah ke format
-instruction, input, output, lalu dibagi 85% train, 5% validasi, 10% test.
+## Alur Pengerjaan
+1. **Dataset:** `original_dataset.csv` (5.648 baris percakapan) diubah ke format
+   `instruction`, `input`, `output`. Pertanyaan kembar dibuang, lalu data dibagi
+   4.833 train, 284 validasi, dan 570 test.
+2. **Tokenisasi dan prompt:** tokenizer `tiktoken` (GPT-2) dengan template
+   `### Instruction: ... ### Response: ...`, `InstructionDataset`, dan `custom_collate_fn`.
+3. **Fine-tuning:** GPT-2 small, 5 epoch, AdamW (lr 5e-5), batch 8, GPU T4 (±34 menit).
+4. **Prediksi:** jawaban untuk seluruh test set disimpan di `test_predictions.json`
+   pada field `model_response`.
+5. **Evaluasi:** LLM lain (Qwen2.5-1.5B-Instruct) memberi skor 0 sampai 5, skor tidak valid
+   ditangani dengan percobaan ulang.
+6. **Aplikasi:** chat Streamlit dengan riwayat percakapan. Model diunduh dari Hugging Face
+   saat aplikasi berjalan.
 
 ## Isi Repository
 - `original_dataset.csv`: dataset
-- `Notebook_LLM_CHAT_Kelas_NamaKEL.ipynb`: fine-tuning dan evaluasi
-- `MainStreamlit_Kelas_NamaKEL.py`: aplikasi chatbot
+- `Notebook_LLM_CHAT_A_PYchatbot.ipynb`: fine-tuning, prediksi, dan evaluasi
+- `test_predictions.json`: hasil prediksi test set beserta skor
+- `MainStreamlit_A_PYchatbot.py`: aplikasi chatbot
 - `requirements.txt`: daftar library
+- `README.md`: dokumen ini
 
 ## Cara Menjalankan
-1. `pip install -r requirements.txt`
-2. `streamlit run MainStreamlit_Kelas_NamaKEL.py`
-
-## Link
-- Aplikasi: -
-- Model: -
+```bash
+pip install -r requirements.txt
+streamlit run MainStreamlit_A_PYchatbot.py
+```
+Buka `http://localhost:8501`. Model diunduh otomatis dari Hugging Face pada pemakaian pertama
+(±250 MB). Aplikasi berjalan di CPU.
 
 ## Hasil
-- Train/validation loss: -
-- Rata-rata skor (0–5): -
+| Metrik | Awal | Akhir |
+|---|---|---|
+| Train loss | 5,29 | 0,72 |
+| Validation loss | 5,28 | 0,90 |
+
+Evaluasi LLM-judge pada 570 data test (skor 0 sampai 5): rata-rata **1,53**, median 1.
+
+| Skor | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Jumlah | 50 | 328 | 111 | 15 | 52 | 14 |
+
+Sebanyak 66 jawaban (11,6%) mendapat skor 4 atau 5.
+
+## Pengujian Aplikasi
+Lima skenario uji (konsep, kode error, pertanyaan lanjutan, pertanyaan ambigu, dan
+pertanyaan di luar Python) dicatat di bagian ini.
+
+| No | Skenario | Pertanyaan | Jawaban model | Penilaian |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
 
 ## Keterbatasan
-GPT-2 dilatih terutama dengan bahasa Inggris, sehingga jawaban bahasa
-Indonesia bisa kurang tepat.
+- Jawaban umumnya lancar dan berbentuk benar, tetapi isinya sering salah (halusinasi).
+  Model hanya mempelajari gaya jawaban, bukan fakta Python.
+- GPT-2 dilatih terutama dengan bahasa Inggris, dan data latih hanya sekitar 4.800 pasangan,
+  sehingga bahasa Indonesia yang dihasilkan kadang memuat salah ketik.
+- Penilai Qwen2.5-1.5B berukuran kecil dan cenderung longgar, sehingga skornya hanya
+  gambaran kasar, bukan ukuran akurasi yang pasti.
+- Model dilatih untuk satu pertanyaan dan satu jawaban. Pada chat multi-turn, riwayat
+  ditampilkan di layar, tetapi model hanya membaca pertanyaan terakhir.
+
+## Pengembangan Lanjutan
+Model bahasa Indonesia, data lebih banyak, model lebih besar, atau pendekatan RAG.
