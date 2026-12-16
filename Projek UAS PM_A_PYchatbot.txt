@@ -1,0 +1,5 @@
+Projek UAS Pembelajaran Mendalam - Kelas A - Kelompok PYchatbot
+
+GitHub: https://github.com/ivanderwilsonwijaya/Projek-UAS-PM_A_PYchatbot
+Dataset: https://github.com/ivanderwilsonwijaya/Projek-UAS-PM_A_PYchatbot/blob/main/original_dataset.csv
+Streamlit Cloud: https://pychatbot-a.streamlit.app/
