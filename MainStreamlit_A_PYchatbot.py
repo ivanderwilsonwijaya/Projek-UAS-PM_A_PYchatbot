@@ -4,7 +4,7 @@ import torch
 from huggingface_hub import hf_hub_download
 from transformers import GPT2Config, GPT2LMHeadModel
 
-# GANTI dengan repo model kalian di Hugging Face
+
 REPO_ID = "dfdsfeeedff/chatbot"
 MODEL_FILE = "MODEL_LLM_CHAT_PYchatbot.h5"
 
