@@ -5,7 +5,7 @@ from huggingface_hub import hf_hub_download
 from transformers import GPT2Config, GPT2LMHeadModel
 
 
-REPO_ID = "dfdsfeeedff/chatbot"
+REPO_ID = "ivander2006/PYchatbott"
 MODEL_FILE = "MODEL_LLM_CHAT_PYchatbot.h5"
 
 EOT = 50256          # <|endoftext|>
