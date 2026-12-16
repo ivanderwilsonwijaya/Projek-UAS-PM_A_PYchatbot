@@ -6,7 +6,7 @@ Kelas A, Kelompok **PYchatbot**.
 ## Link
 - Aplikasi (Streamlit Cloud): https://pychatbot-a.streamlit.app/
 - GitHub: https://github.com/ivanderwilsonwijaya/Projek-UAS-PM_A_PYchatbot
-- Model (Hugging Face): https://huggingface.co/ivander2006/PYchatbot
+- Model (Hugging Face): https://huggingface.co/dfdsfeeedff/chatbot
 - Dataset: https://github.com/ivanderwilsonwijaya/Projek-UAS-PM_A_PYchatbot/blob/main/original_dataset.csv
 
 ## Anggota
